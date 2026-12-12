@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>سوقنا! | سوق المحلات والمنتجات</title>
+<meta name="description" content="سوقنا! منصة تجمع المنتجات والمحلات في مكان واحد.">
+<style>
+:root{--green:#123d32;--green2:#1c5948;--gold:#d9ad55;--bg:#f5f7f4;--card:#fff;--text:#18231e;--muted:#718078;--line:#e4eae5}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--green);color:white;padding:15px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800}.logo span{color:var(--gold)}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:auto;padding:22px 16px}.hero{background:linear-gradient(125deg,#123d32,#286c54);color:white;border-radius:22px;padding:30px 24px;margin-bottom:20px}
+.hero h1{font-size:clamp(25px,5vw,39px);margin:0 0 10px}.hero p{color:#e2eee7;line-height:1.8;margin:0 0 18px}
+.search{display:flex;gap:8px;max-width:650px}.search input{flex:1;min-width:0;padding:14px;border:0;border-radius:10px;font-size:15px}
+button,.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--gold);color:#241b0b;font-weight:700;cursor:pointer;font-size:14px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 13px}.section-head h2{margin:0;font-size:21px}
+.categories{display:flex;gap:9px;overflow:auto;padding-bottom:5px}.cat{background:#fff;border:1px solid var(--line);border-radius:30px;padding:10px 15px;white-space:nowrap;cursor:pointer}.cat.active{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}.product-art{height:135px;background:#e8eee9;display:grid;place-items:center;font-size:48px}.product-info{padding:13px}.product-info h3{margin:0 0 7px;font-size:16px}.muted{color:var(--muted);font-size:13px}.price{font-weight:800;color:var(--green);margin:10px 0}.product-info button{width:100%;background:var(--green);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:24px}.panel h2{margin-top:0}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+input,select,textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:9px;width:100%;background:#fff}label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}.field{margin-bottom:10px}
+.notice{font-size:13px;color:var(--muted);line-height:1.7}.empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border-radius:14px}
+footer{text-align:center;color:var(--muted);padding:30px 15px;font-size:13px}
+@media(max-width:560px){header{align-items:flex-start}.search{flex-direction:column}.hero{padding:24px 17px}.section-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">سوقنا<span>!</span></div>
+  <nav><a href="#products">المنتجات</a><a href="#stores">المحلات</a><a href="#seller">أضف منتجك</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>كل اللي بتدور عليه… في سوقنا!</h1>
+    <p>اكتشف منتجات ومحلات متنوعة في مكان واحد، وابحث بسهولة عن اللي محتاجه.</p>
+    <div class="search"><input id="search" placeholder="ابحث عن منتج أو محل..."><button id="searchBtn">ابحث</button></div>
+  </section>
+  <div class="section-head"><h2>تصفح الأقسام</h2></div>
+  <div class="categories" id="categories">
+    <button class="cat active" data-cat="الكل">الكل</button><button class="cat" data-cat="إلكترونيات">إلكترونيات</button><button class="cat" data-cat="ملابس">ملابس</button><button class="cat" data-cat="المنزل">المنزل</button><button class="cat" data-cat="جمال">جمال وعناية</button><button class="cat" data-cat="رياضة">رياضة</button>
+  </div>
+  <section id="products">
+    <div class="section-head"><h2>منتجات مميزة</h2><span class="muted" id="count"></span></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+  <section id="stores">
+    <div class="section-head"><h2>المحلات المشاركة</h2></div>
+    <div class="grid" id="storeGrid"></div>
+  </section>
+  <section class="panel" id="seller">
+    <h2>أنت صاحب محل؟ أضف منتجًا</h2>
+    <p class="notice">املأ البيانات لإضافة منتج تجريبي إلى هذه النسخة على جهازك. لن يظهر المنتج للزوار الآخرين إلا بعد ربط الموقع بقاعدة بيانات مشتركة.</p>
+    <form id="productForm">
+      <div class="form-grid">
+        <div class="field"><label for="pname">اسم المنتج</label><input id="pname" required maxlength="80" placeholder="مثال: سماعة بلوتوث"></div>
+        <div class="field"><label for="pstore">اسم المحل</label><input id="pstore" required maxlength="80" placeholder="اسم محلك"></div>
+        <div class="field"><label for="pcat">القسم</label><select id="pcat"><option>إلكترونيات</option><option>ملابس</option><option>المنزل</option><option>جمال</option><option>رياضة</option></select></div>
+        <div class="field"><label for="pprice">السعر بالجنيه</label><input id="pprice" type="number" min="1" step="0.01" required placeholder="مثال: 250"></div>
+        <div class="field"><label for="pemoji">رمز بسيط للمنتج</label><input id="pemoji" maxlength="4" placeholder="🛍️"></div>
+      </div>
+      <button type="submit">إضافة المنتج</button>
+      <p id="formMsg" class="notice" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer>© <span id="year"></span> سوقنا! — منصة تجمع المحلات والمنتجات</footer>
+<script>
+const starter=[
+ {name:"سماعة لاسلكية",store:"متجر التقنية",category:"إلكترونيات",price:650,emoji:"🎧"},
+ {name:"ساعة ذكية",store:"متجر التقنية",category:"إلكترونيات",price:890,emoji:"⌚"},
+ {name:"تيشيرت قطني",store:"ركن الملابس",category:"ملابس",price:220,emoji:"👕"},
+ {name:"حقيبة يومية",store:"ركن الملابس",category:"ملابس",price:380,emoji:"🎒"},
+ {name:"مصباح مكتب",store:"بيت العيلة",category:"المنزل",price:175,emoji:"💡"},
+ {name:"زجاجة مياه",store:"عالم الرياضة",category:"رياضة",price:120,emoji:"🥤"}
+];
+let products=[...starter,...JSON.parse(localStorage.getItem("souqnaProducts")||"[]")],active="الكل";
+const grid=document.getElementById("productGrid"),count=document.getElementById("count");
+function render(){
+ const term=document.getElementById("search").value.trim().toLowerCase();
+ const shown=products.filter(p=>(active==="الكل"||p.category===active)&&(!term||[p.name,p.store,p.category].join(" ").toLowerCase().includes(term)));
+ count.textContent=shown.length+" منتج";
+ grid.innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="product-art">${safe(p.emoji||"🛍️")}</div><div class="product-info"><h3>${safe(p.name)}</h3><div class="muted">${safe(p.store)} · ${safe(p.category)}</div><div class="price">${Number(p.price).toLocaleString("ar-EG")} ج.م</div><button type="button" onclick="contactStore('${encodeURIComponent(p.store)}')">استفسر عن المنتج</button></div></article>`).join(""):'<div class="empty">مفيش منتجات مطابقة للبحث حاليًا.</div>';
+ const stores=[...new Set(products.map(p=>p.store))];
+ document.getElementById("storeGrid").innerHTML=stores.map(s=>`<article class="card"><div class="product-info"><h3>🏪 ${safe(s)}</h3><div class="muted">${products.filter(p=>p.store===s).length} منتج معروض في هذه النسخة</div></div></article>`).join("");
+}
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function contactStore(store){alert("للتواصل مع "+decodeURIComponent(store)+": أضف وسيلة تواصل للمحل بعد ربط حسابات البائعين.");}
+document.getElementById("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;active=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render();});
+document.getElementById("searchBtn").addEventListener("click",render);
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("productForm").addEventListener("submit",e=>{
+ e.preventDefault();const p={name:document.getElementById("pname").value.trim(),store:document.getElementById("pstore").value.trim(),category:document.getElementById("pcat").value,price:Number(document.getElementById("pprice").value),emoji:document.getElementById("pemoji").value.trim()||"🛍️"};
+ if(!p.name||!p.store||!Number.isFinite(p.price)||p.price<=0)return;
+ const custom=JSON.parse(localStorage.getItem("souqnaProducts")||"[]");custom.push(p);localStorage.setItem("souqnaProducts",JSON.stringify(custom));products.push(p);e.target.reset();document.getElementById("formMsg").textContent="تمت إضافة المنتج على هذا الجهاز كتجربة.";render();
+});
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
